@@ -58,14 +58,14 @@ def theme_colours(base: dict, theme: str) -> dict:
     if theme == "dark":
         return {
             **base,
-            "surface": "#1B1648",
-            "deep": "#120F2E",
+            "surface": "#2A235D",
+            "deep": "#231D57",
             "ink": "#FFFFFF",
             "white": "#FFFFFF",
-            "muted": "#C9C5EC",
-            "lavender": "#C9C5EC",
-            "primary": "#8B7BD8",
-            "soft": "#3D348B",
+            "muted": "#A9A3D9",
+            "lavender": "#A9A3D9",
+            "primary": "#8F86E0",
+            "soft": "#5A4FC2",
             "accent": "#F7B801",
         }
     return {
@@ -225,16 +225,16 @@ def render_hero(profile: dict, colours: dict, fonts: dict[int, str], static: boo
 
 
 def render_link(link: dict, index: int, profile: dict, colours: dict, fonts: dict[int, str], static: bool, theme: str) -> None:
-    width, height = 380, 188
+    width, height = 380, 156
     slug = link["slug"]
     svg = [svg_start(width, height, f"{link['title']} — {link['detail']}", colours, fonts, static)]
     svg.append(card_bg(width, height, colours))
     svg.append(f'<rect class="motion-decor" x="302" y="-42" width="120" height="120" rx="32" transform="rotate(28 302 -42)" fill="{rgba(colours["accent"], .18)}"><animateTransform attributeName="transform" type="rotate" values="28 302 -42;38 302 -42;28 302 -42" dur="7s" repeatCount="indefinite"/></rect>')
     svg.append(f'<text class="gold reveal" x="28" y="34" font-size="12" font-weight="700" letter-spacing="2.4" style="animation-delay:{index * .08:.2f}s">{esc(link["eyebrow"])}</text>')
-    svg.append(f'<text class="ink reveal" x="28" y="82" font-size="26" font-weight="700" style="animation-delay:{index * .08 + .08:.2f}s">{esc(link["title"])}</text>')
-    svg.append(f'<text class="muted reveal" x="28" y="114" font-size="14" style="animation-delay:{index * .08 + .16:.2f}s">{esc(link["detail"])}</text>')
-    svg.append(f'<text class="primary reveal" x="28" y="158" font-size="14" font-weight="700" style="animation-delay:{index * .08 + .24:.2f}s">{esc(urlparse(link["href"]).netloc)} ↗</text>')
-    svg.append(f'<circle class="primary reveal" cx="334" cy="142" r="17" style="animation-delay:{index * .08 + .3:.2f}s"/><text class="accent" x="327" y="149" font-size="18" font-weight="700">↗</text>')
+    svg.append(f'<text class="ink reveal" x="28" y="72" font-size="25" font-weight="700" style="animation-delay:{index * .08 + .08:.2f}s">{esc(link["title"])}</text>')
+    svg.append(f'<text class="muted reveal" x="28" y="101" font-size="13" style="animation-delay:{index * .08 + .16:.2f}s">{esc(link["detail"])}</text>')
+    svg.append(f'<text class="primary reveal" x="28" y="135" font-size="13" font-weight="700" style="animation-delay:{index * .08 + .24:.2f}s">{esc(urlparse(link["href"]).netloc)} ↗</text>')
+    svg.append(f'<circle class="primary reveal" cx="334" cy="121" r="17" style="animation-delay:{index * .08 + .3:.2f}s"/><text class="accent" x="327" y="128" font-size="18" font-weight="700">↗</text>')
     svg.append("</svg>")
     write_card(f"link-{slug}-{theme}.svg", "".join(svg))
 
@@ -266,19 +266,19 @@ def contribution_stats(contributions: dict) -> tuple[dict[str, int], list[tuple[
 
 
 def render_contributions(contributions: dict, colours: dict, fonts: dict[int, str], static: bool, theme: str) -> None:
-    width, height = 1200, 420
+    width, height = 1200, 310
     months, _, streak, active_days, busiest = contribution_stats(contributions)
     max_month = max(months.values(), default=1) or 1
     svg = [svg_start(width, height, "Contribution summary", colours, fonts, static), card_bg(width, height, colours)]
-    svg.append(f'<text class="gold reveal" x="42" y="45" font-size="13" font-weight="700" letter-spacing="3">GITHUB CONTRIBUTIONS / LAST 12 MONTHS</text>')
-    svg.append(f'<text class="ink reveal" x="42" y="92" font-size="32" font-weight="700" style="animation-delay:.08s">A steady practice beats a loud streak.</text>')
+    svg.append(f'<text class="gold reveal" x="42" y="38" font-size="12" font-weight="700" letter-spacing="3">GITHUB CONTRIBUTIONS / LAST 12 MONTHS</text>')
+    svg.append(f'<text class="ink reveal" x="42" y="76" font-size="28" font-weight="700" style="animation-delay:.08s">Small iterations. Big momentum.</text>')
     stats = [("STREAK", f"{streak} days"), ("ACTIVE DAYS", str(active_days)), ("BUSIEST DAY", f"{busiest[1]} commits")]
     for index, (label, value) in enumerate(stats):
         x = 42 + index * 148
-        svg.append(f'<rect class="reveal" x="{x}" y="122" width="132" height="66" rx="13" fill="{colours["soft"]}" style="animation-delay:{.14 + index * .07:.2f}s"/>')
-        svg.append(f'<text class="gold" x="{x + 14}" y="143" font-size="10" font-weight="700" letter-spacing="1.4">{label}</text>')
-        svg.append(f'<text class="primary" x="{x + 14}" y="171" font-size="20" font-weight="700">{esc(value)}</text>')
-    chart_x, chart_y, chart_w, chart_h = 545, 128, 590, 170
+        svg.append(f'<rect class="reveal" x="{x}" y="94" width="132" height="58" rx="13" fill="{colours["soft"]}" style="animation-delay:{.14 + index * .07:.2f}s"/>')
+        svg.append(f'<text class="gold" x="{x + 14}" y="114" font-size="9" font-weight="700" letter-spacing="1.2">{label}</text>')
+        svg.append(f'<text class="primary" x="{x + 14}" y="138" font-size="18" font-weight="700">{esc(value)}</text>')
+    chart_x, chart_y, chart_w, chart_h = 545, 82, 590, 132
     svg.append(f'<line x1="{chart_x}" y1="{chart_y + chart_h}" x2="{chart_x + chart_w}" y2="{chart_y + chart_h}" stroke="{rgba(colours["primary"], .2)}"/>')
     values = list(months.items())
     bar_width = 30
@@ -288,36 +288,36 @@ def render_contributions(contributions: dict, colours: dict, fonts: dict[int, st
         bar_h = max(6, value / max_month * (chart_h - 28))
         y = chart_y + chart_h - bar_h
         svg.append(f'<rect class="primary rise" x="{x:.1f}" y="{y:.1f}" width="{bar_width}" height="{bar_h:.1f}" rx="10" style="animation-delay:{.16 + index * .045:.2f}s"/>')
-        svg.append(f'<text class="muted" x="{x + bar_width / 2:.1f}" y="{chart_y + chart_h + 24}" text-anchor="middle" font-size="10">{key[5:]}</text>')
+        svg.append(f'<text class="muted" x="{x + bar_width / 2:.1f}" y="{chart_y + chart_h + 19}" text-anchor="middle" font-size="10">{key[5:]}</text>')
         if value:
             svg.append(f'<text class="primary" x="{x + bar_width / 2:.1f}" y="{y - 8:.1f}" text-anchor="middle" font-size="11" font-weight="700">{value}</text>')
-    svg.append(f'<text class="muted" x="42" y="254" font-size="13">Most active on {busiest[0].strftime("%b %-d, %Y")}.</text>')
-    svg.append(f'<text class="gold" x="42" y="330" font-size="12" font-weight="700" letter-spacing="2">SMALL ITERATIONS / BIG MOMENTUM</text>')
-    svg.append(f'<path class="motion-decor" d="M42 354 C 180 315, 300 390, 450 342 S 740 330, 1130 356" fill="none" stroke="{colours["accent"]}" stroke-width="2" opacity=".5"><animate attributeName="stroke-dashoffset" from="0" to="-180" dur="5s" repeatCount="indefinite"/></path>')
+    svg.append(f'<text class="muted" x="42" y="198" font-size="12">Most active on {busiest[0].strftime("%b %-d, %Y")}.</text>')
+    svg.append(f'<text class="gold" x="42" y="264" font-size="11" font-weight="700" letter-spacing="2">CONSISTENCY OVER NOISE</text>')
+    svg.append(f'<path class="motion-decor" d="M42 280 C 180 246, 300 302, 450 270 S 740 258, 1130 284" fill="none" stroke="{colours["accent"]}" stroke-width="2" opacity=".5"><animate attributeName="stroke-dashoffset" from="0" to="-180" dur="5s" repeatCount="indefinite"/></path>')
     svg.append("</svg>")
     write_card(f"contributions-{theme}.svg", "".join(svg))
 
 
 def render_repo(repo: dict, index: int, profile: dict, colours: dict, fonts: dict[int, str], static: bool, theme: str) -> None:
-    width, height = 1200, 250
+    width, height = 1200, 210
     svg = [svg_start(width, height, f"Featured repository {repo['name']}", colours, fonts, static), card_bg(width, height, colours)]
-    svg.append(f'<rect x="0" y="0" width="9" height="250" rx="4" fill="{colours["accent"]}"/>')
-    svg.append(f'<text class="gold reveal" x="42" y="40" font-size="12" font-weight="700" letter-spacing="2.6" style="animation-delay:{.3 + index * .12:.2f}s">FEATURED REPOSITORY / {esc(repo["language"].upper())}</text>')
-    svg.append(f'<text class="ink reveal" x="42" y="87" font-size="31" font-weight="700" style="animation-delay:{.38 + index * .12:.2f}s">{esc(repo["name"])}</text>')
-    svg.append(f'<text class="muted reveal" x="42" y="126" font-size="15" style="animation-delay:{.46 + index * .12:.2f}s">{esc(repo["description"])}</text>')
+    svg.append(f'<rect x="0" y="0" width="9" height="210" rx="4" fill="{colours["accent"]}"/>')
+    svg.append(f'<text class="gold reveal" x="42" y="34" font-size="11" font-weight="700" letter-spacing="2.4" style="animation-delay:{.3 + index * .12:.2f}s">FEATURED REPOSITORY / {esc(repo["language"].upper())}</text>')
+    svg.append(f'<text class="ink reveal" x="42" y="76" font-size="29" font-weight="700" style="animation-delay:{.38 + index * .12:.2f}s">{esc(repo["name"])}</text>')
+    svg.append(f'<text class="muted reveal" x="42" y="112" font-size="14" style="animation-delay:{.46 + index * .12:.2f}s">{esc(repo["description"])}</text>')
     stats = [("LANGUAGE", repo["language"]), ("STARS", str(repo.get("stars", 0))), ("FORKS", str(repo.get("forks", 0)))]
     for stat_index, (label, value) in enumerate(stats):
         x = 42 + stat_index * 146
-        svg.append(f'<text class="gold" x="{x}" y="178" font-size="10" font-weight="700" letter-spacing="1.2">{label}</text>')
-        svg.append(f'<text class="primary" x="{x}" y="202" font-size="16" font-weight="700">{esc(value)}</text>')
-    svg.append(f'<rect class="primary reveal" x="960" y="174" width="185" height="44" rx="22" style="animation-delay:{.55 + index * .12:.2f}s"/>')
-    svg.append(f'<text class="white" x="1052" y="202" text-anchor="middle" font-size="14" font-weight="700">View repository ↗</text>')
+        svg.append(f'<text class="gold" x="{x}" y="156" font-size="9" font-weight="700" letter-spacing="1.2">{label}</text>')
+        svg.append(f'<text class="primary" x="{x}" y="180" font-size="15" font-weight="700">{esc(value)}</text>')
+    svg.append(f'<rect class="primary reveal" x="960" y="151" width="185" height="40" rx="20" style="animation-delay:{.55 + index * .12:.2f}s"/>')
+    svg.append(f'<text class="white" x="1052" y="176" text-anchor="middle" font-size="13" font-weight="700">View repository ↗</text>')
     svg.append("</svg>")
     write_card(f"repo-{repo['slug']}-{theme}.svg", "".join(svg))
 
 
 def render_graph(contributions: dict, colours: dict, fonts: dict[int, str], static: bool, theme: str) -> None:
-    width, height = 1200, 300
+    width, height = 1200, 230
     _, full_days, _, _, _ = contribution_stats(contributions)
     day_map = dict(full_days)
     start = full_days[0][0]
@@ -333,9 +333,9 @@ def render_graph(contributions: dict, colours: dict, fonts: dict[int, str], stat
     else:
         palette = [colours["soft"], "#D2CBE9", "#A9A0D5", "#6D62B2", colours["primary"]]
     svg = [svg_start(width, height, "Contribution graph", colours, fonts, static), card_bg(width, height, colours, colours["deep"])]
-    svg.append('<text class="accent reveal" x="42" y="46" font-size="13" font-weight="700" letter-spacing="3">CONTRIBUTION CONSTELLATION</text>')
-    svg.append(f'<text class="white reveal" x="42" y="89" font-size="30" font-weight="700" style="animation-delay:.08s">Every square is a small signal of momentum.</text>')
-    grid_x, grid_y, cell, gap = 42, 126, 13, 4
+    svg.append('<text class="accent reveal" x="42" y="36" font-size="12" font-weight="700" letter-spacing="3">CONTRIBUTION CONSTELLATION</text>')
+    svg.append(f'<text class="white reveal" x="42" y="66" font-size="26" font-weight="700" style="animation-delay:.08s">Every square is a small signal of momentum.</text>')
+    grid_x, grid_y, cell, gap = 42, 86, 12, 3
     for week_index, week in enumerate(weeks):
         for day_index, count in enumerate(week):
             if count == 0:
@@ -352,10 +352,10 @@ def render_graph(contributions: dict, colours: dict, fonts: dict[int, str], stat
             y = grid_y + day_index * (cell + gap)
             delay = .12 + (week_index * 7 + day_index) * .004
             svg.append(f'<rect class="reveal" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{palette[level]}" style="animation-delay:{delay:.3f}s"/>')
-    svg.append(f'<text class="muted" x="42" y="270" font-size="11" style="fill:{colours["lavender"]}">LESS</text>')
+    svg.append(f'<text class="muted" x="42" y="215" font-size="11" style="fill:{colours["lavender"]}">LESS</text>')
     for idx, colour in enumerate(palette):
-        svg.append(f'<rect x="{82 + idx * 22}" y="261" width="13" height="13" rx="3" fill="{colour}"/>')
-    svg.append(f'<text class="muted" x="205" y="270" font-size="11" style="fill:{colours["lavender"]}">MORE</text>')
+        svg.append(f'<rect x="{82 + idx * 22}" y="206" width="12" height="12" rx="3" fill="{colour}"/>')
+    svg.append(f'<text class="muted" x="205" y="215" font-size="11" style="fill:{colours["lavender"]}">MORE</text>')
     svg.append(f'<circle class="motion-decor glow" cx="1132" cy="66" r="5" fill="{colours["accent"]}"/><circle class="motion-decor" cx="1160" cy="72" r="2.5" fill="{colours["accent"]}"><animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite"/></circle>')
     svg.append("</svg>")
     write_card(f"graph-{theme}.svg", "".join(svg))
