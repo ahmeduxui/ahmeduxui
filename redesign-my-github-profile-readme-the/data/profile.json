@@ -1,0 +1,62 @@
+{
+  "name": "Ahmed Zourob",
+  "handle": "ahmeduxui",
+  "headline": "Product designer crafting clear, useful digital experiences.",
+  "subline": "UX/UI, systems thinking, and a little bit of code.",
+  "website": "https://ahmeduxui.figma.site",
+  "portrait": "https://avatars.githubusercontent.com/u/62136788?v=4",
+  "brand": {
+    "ink": "#231D57",
+    "primary": "#3D348B",
+    "deep": "#120F2E",
+    "accent": "#F7B801",
+    "gold": "#B88700",
+    "surface": "#F4F3FB",
+    "soft": "#E7E4F6",
+    "muted": "#5A5590",
+    "lavender": "#C9C5EC"
+  },
+  "links": [
+    {
+      "slug": "portfolio",
+      "eyebrow": "PORTFOLIO",
+      "title": "See the work",
+      "detail": "Selected UX/UI projects and case studies.",
+      "href": "https://ahmeduxui.figma.site"
+    },
+    {
+      "slug": "github",
+      "eyebrow": "OPEN SOURCE",
+      "title": "Build in public",
+      "detail": "Design tools, experiments, and useful systems.",
+      "href": "https://github.com/ahmeduxui"
+    },
+    {
+      "slug": "contact",
+      "eyebrow": "LET'S TALK",
+      "title": "Start a project",
+      "detail": "Available for thoughtful product work.",
+      "href": "https://calendly.com/ahmeduxui/uxui-designer"
+    }
+  ],
+  "featured_repos": [
+    {
+      "slug": "designxi",
+      "name": "DesignXI",
+      "description": "A Claude skill that runs the full UX/UI design process in 27 phases, from research to launch.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "href": "https://github.com/ahmeduxui/DesignXI"
+    },
+    {
+      "slug": "figma-drafts-organizer",
+      "name": "figma-drafts-organizer",
+      "description": "A Claude skill that reads every Figma draft, gives it a clear name, and moves it to the right project.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "href": "https://github.com/ahmeduxui/figma-drafts-organizer"
+    }
+  ]
+}
